@@ -6,7 +6,7 @@ This isolated university demonstration predicts normalized WINPRZM RFLX1 in kg/h
 
 ## Dataset setup
 
-Ask the project team for access to the experimental data. Place these six files from the same snapshot in the repository's datasets folder:
+The experimental snapshot is included in the repository's datasets folder. The demo reads these six files:
 
 - experimental_ml_view.parquet
 - experimental_dataset.parquet
@@ -15,7 +15,7 @@ Ask the project team for access to the experimental data. Place these six files 
 - experimental_scenario_metadata.csv
 - proposed_split_manifest.csv
 
-The public repository contains the source code and documentation. The dataset, trained models, generated outputs and virtual environment are local assets. Run the scripts below in order after installing dependencies and placing the dataset files.
+The repository includes source code, experimental data, trained demo models and evaluation outputs. The virtual environment can be rebuilt locally. The separate simulation project is at https://github.com/Shreyas963/RPTU-data-sets.
 
 ## VS Code PowerShell
 
@@ -29,7 +29,7 @@ Open the cloned repository in VS Code. Create an environment with Python 3.14 us
 .\.venv\Scripts\python.exe -B predict.py
 ```
 
-For inference, use bundles you trained locally or obtained from the project team through a trusted channel.
+For inference, the repository includes the original saved demo bundles. Only load joblib or pickle artifacts from a trusted source.
 
 ## Design
 
@@ -48,4 +48,3 @@ For inference, use bundles you trained locally or obtained from the project team
 - `results` holds validation trials, full model settings, test metrics and predictions, cumulative totals, split audit and feature importance CSVs.
 - `graphs` holds 12 presentation PNGs at 300 dpi.
 - `PRESENTATION_GUIDE.md` provides the speaking sequence and reproducible examples.
-

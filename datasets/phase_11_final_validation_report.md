@@ -1,0 +1,3 @@
+# Phase 11 final technical validation
+
+45 configurations and 164,340 ordered scenario-date rows passed. The daily archive has 106 columns, and 32 candidate default inputs passed the feature and leakage checks. All 28 columns with nulls have documented expected causes. All target values are finite. No approved export was populated. All 203 column checks passed across the archive, candidate view and scenario metadata CSV/Parquet pairs. The typed Parquet schema is authoritative. CSV contains text spellings of booleans and numerics, ISO date strings and empty cells for nulls. The comparison checks physical types from Parquet, parses CSV values, and validates null masks, every value and column order. Scientific approval remains pending.

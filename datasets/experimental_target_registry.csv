@@ -1,0 +1,5 @@
+name,definition,dtype,unit,source_dataset,transformation,missing_value_policy,prediction_time_availability,leakage_risk,role,recommended_usage
+RUNF,Surface water runoff depth,float64,mm/day,datasets/intermediate/phase_09d_experimental_daily.parquet,Preserved Phase 9D normalized output,Required,Post-simulation only,Simulator-output leakage,Additional candidate target,TARGET_ONLY
+ESLS,Soil sediment eroded from the surface,float64,kg/day,datasets/intermediate/phase_09d_experimental_daily.parquet,Preserved Phase 9D normalized output,Required,Post-simulation only,Simulator-output leakage,Additional candidate target,TARGET_ONLY
+RFLX1,"Pesticide carried in surface runoff, chemical 1",float64,kg/ha/day,datasets/intermediate/phase_09d_experimental_daily.parquet,Preserved Phase 9D normalized output,Required,Post-simulation only,Simulator-output leakage,Primary candidate target,TARGET_ONLY
+EFLX1,"Erosion-associated pesticide transport, chemical 1",float64,kg/ha/day,datasets/intermediate/phase_09d_experimental_daily.parquet,Preserved Phase 9D normalized output,Required,Post-simulation only,Simulator-output leakage,Additional candidate target,TARGET_ONLY
