@@ -2,12 +2,19 @@
 import numpy as np
 from src.data_preprocessing import design_matrix
 
-LABELS = {"zero": "Zero baseline", "random_forest": "Random Forest", "xgboost": "XGBoost"}
+LABELS = {"zero": "Zero baseline", "random_forest": "Random Forest",
+          "xgboost": "XGBoost", "lightgbm": "LightGBM Tweedie"}
 
 
 def predict(bundle, frame):
     inputs = bundle["preprocessing"].transform(design_matrix(frame, bundle["features"]))
-    raw = bundle["estimator"].predict(inputs).astype(float) / bundle["target_multiplier"]
+    estimator = bundle["estimator"]
+    if estimator.__class__.__module__.startswith("lightgbm"):
+        import pandas as pd
+
+        inputs = pd.DataFrame(inputs,
+                              columns=bundle["preprocessing"].get_feature_names_out())
+    raw = estimator.predict(inputs).astype(float) / bundle["target_multiplier"]
     return raw, raw.clip(min=0)
 
 

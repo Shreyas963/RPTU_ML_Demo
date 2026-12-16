@@ -7,7 +7,7 @@ import pandas as pd
 from src.data_preprocessing import GRAPHS, NOTICE, TARGET, UNIT
 from src.evaluation import LABELS
 
-COLORS = ["#78838d", "#007f79", "#bf571d"]
+COLORS = ["#78838d", "#007f79", "#bf571d", "#6c4c9a"]
 DAILY = f"RFLX1 ({UNIT})"
 
 
@@ -45,7 +45,7 @@ def make_graphs(data, predictions, scores, cumulative, importance):
     ax.set(xlabel="", ylabel="Scenario-days")
     save(fig, "02_partition_distribution", "Scenario-grouped split")
 
-    limit = predictions[[TARGET, "random_forest", "xgboost"]].max().max() * 1.05
+    limit = predictions[[TARGET, "random_forest", "xgboost", "lightgbm"]].max().max() * 1.05
     for index, name in enumerate(("random_forest", "xgboost"), start=1):
         fig, ax = plt.subplots(figsize=(7, 5.2))
         points = ax.hexbin(predictions[TARGET], predictions[name], gridsize=55, mincnt=1,
@@ -63,6 +63,24 @@ def make_graphs(data, predictions, scores, cumulative, importance):
         ax.text(0.99, 0.02, "Predictive importance does not establish causal sensitivity.",
                 transform=ax.transAxes, ha="right", fontsize=9)
         save(fig, f"0{index + 6}_{name}_importance", f"{LABELS[name]} feature importance")
+
+    name = "lightgbm"
+    fig, ax = plt.subplots(figsize=(7, 5.2))
+    points = ax.hexbin(predictions[TARGET], predictions[name], gridsize=55, mincnt=1,
+                       bins="log", cmap="viridis")
+    ax.plot([0, limit], [0, limit], "--", color="#6d4543", label="1:1 line")
+    ax.legend()
+    ax.set(xlim=(-limit*0.015, limit), ylim=(-limit*0.015, limit),
+           xlabel=f"WINPRZM {DAILY}", ylabel=f"Predicted {DAILY}")
+    fig.colorbar(points, ax=ax, label="Scenario-days (log scale)")
+    save(fig, "13_lightgbm_actual_vs_predicted", f"{LABELS[name]} actual vs predicted")
+
+    fig, ax = plt.subplots(figsize=(9.4, 6.3))
+    importance[name].nlargest(12).sort_values().plot.barh(ax=ax, color=COLORS[3])
+    ax.set_xlabel("Normalized split gain")
+    ax.text(0.99, 0.02, "Predictive importance does not establish causal sensitivity.",
+            transform=ax.transAxes, ha="right", fontsize=9)
+    save(fig, "14_lightgbm_importance", f"{LABELS[name]} feature importance")
 
     for key, columns, labels, units, title in [
         ("05_mae_rmse", ["mae", "rmse"], ["MAE", "RMSE"], UNIT, "Held-out daily error"),
@@ -88,6 +106,8 @@ def make_graphs(data, predictions, scores, cumulative, importance):
     for index, name in enumerate(("random_forest", "xgboost"), start=1):
         ax.plot(series.loc[near, "date"], series.loc[near, name], color=COLORS[index],
                 linestyle="--", label=LABELS[name])
+    ax.plot(series.loc[near, "date"], series.loc[near, "lightgbm"], color=COLORS[3],
+            linestyle="--", label=LABELS["lightgbm"])
     ax.set_ylabel(DAILY)
     ax.legend()
     fig.autofmt_xdate()

@@ -5,7 +5,8 @@ import pandas as pd
 from src.data_preprocessing import DATA, FLAGS, KEYS, MODELS, NOTICE, TARGET, UNIT, load_data
 from src.evaluation import LABELS, predict
 
-OPTIONS = {"1": ["random_forest"], "2": ["xgboost"], "3": ["random_forest", "xgboost"]}
+OPTIONS = {"1": ["random_forest"], "2": ["xgboost"], "3": ["lightgbm"],
+           "4": ["random_forest", "xgboost"], "5": ["random_forest", "xgboost", "lightgbm"]}
 
 
 def scenario_label(row):
@@ -49,7 +50,8 @@ def main():
     print("=" * 48)
     model = args.model
     if model is None:
-        print("1. Random Forest\n2. XGBoost\n3. Compare both models")
+        print("1. Random Forest\n2. XGBoost\n3. LightGBM Tweedie\n"
+              "4. Compare Random Forest and XGBoost\n5. Compare all models")
         model = choose(OPTIONS, "Select model: ")
     scenarios = {str(i + 1): row.scenario_id for i, row in catalog.iterrows()}
     if args.scenario is None:
